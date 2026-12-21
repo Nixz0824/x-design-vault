@@ -18,7 +18,7 @@ ego-browser nodejs -e "await import('file:///ABS/PATH/TO/x-design-vault/scripts/
 ```
 
 ## Tier 2: Built-in Agent Browser / Computer Use / Playwright / Chrome DevTools MCP
-Works in **Codex**, **Claude Code (Computer Use / MCP)**, **Cursor**, **Antigravity built-in browser**, or any Playwright-enabled agent:
+Works in **Antigravity built-in browser**, **Codex**, **Cursor**, **Windsurf**, **Computer Use**, or any Playwright-enabled agent:
 1. Navigate to `https://x.com/i/bookmarks` in the authenticated browser session (if not signed in, pause and ask the user to log in).
 2. Scroll through recent bookmarks and extract an array of `{ "url": "https://x.com/<handle>/status/<id>", "text": "..." }` objects (stopping once already-indexed URLs from `data/catalog.json` appear).
 3. Write that array to `<VAULT>/.urls.json` and run the browser-independent core engine:

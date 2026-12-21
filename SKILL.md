@@ -3,9 +3,10 @@ name: x-design-vault
 description: >-
   Build, sync, deconstruct, and selectively remix a personal offline visual
   design, motion, shader, and UI inspiration vault from X (Twitter) bookmarks
-  and arbitrary web pages. Works across Antigravity, Claude Code, Codex, Cursor,
-  and Computer Use with pluggable browser adapters (Ego Lite, built-in browser /
-  Computer Use, Chrome DevTools MCP, or zero-dependency browser console export).
+  and arbitrary web pages. Works across Antigravity, Codex, Cursor, Windsurf,
+  OpenCode, and Computer Use with pluggable browser adapters (Ego Lite, built-in
+  browser / Computer Use, Chrome DevTools MCP, or zero-dependency browser console
+  export).
   Use this skill to initialize a new blank Design Vault from scratch, sync X
   bookmarks with multi-video/GIF/gallery archival and HEX palettes, capture any
   single X post or web page, or selectively borrow specific design dimensions
