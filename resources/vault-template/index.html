@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DESIGN VAULT | Personal Visual & Motion Reference Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-a"></div>
+    <div class="ambient-orb orb-b"></div>
+  </div>
+
+  <!-- Single-Line Liquid Glass Header -->
+  <header class="vault-topbar">
+    <div class="topbar-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-title">DESIGN VAULT</span>
+      <span class="topbar-count mono-num" id="vaultCountLabel">23 items</span>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="mode-readout mono-num" id="serverModeLabel">Offline mode</span>
+      <button type="button" class="ghost-action" id="openGuideBtn">Capture guide</button>
+      <button type="button" class="primary-action" id="openAddBtn">+ Add</button>
+    </div>
+  </header>
+
+  <main class="vault-main">
+    <div class="workspace-head">
+      <div>
+        <h1>Visual & motion library</h1>
+        <p>Browse curated references, copy extracted HEX palettes, or hand structured visual briefs to any AI coding agent.</p>
+      </div>
+
+      <div class="workspace-controls">
+        <div class="segmented-bar compact-seg" role="tablist" aria-label="Motion playback mode" id="motionModeControl">
+          <button type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-motion="hover">Hover play</button>
+          <button type="button" role="tab" aria-selected="false" class="seg-btn" data-motion="auto">Autoplay</button>
+        </div>
+        <div class="segmented-bar compact-seg" role="tablist" aria-label="View density" id="viewModeControl">
+          <button type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-view="grid">Grid</button>
+          <button type="button" role="tab" aria-selected="false" class="seg-btn" data-view="list">List</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Liquid Glass Filter Bar -->
+    <section class="glass-surface filter-bar" aria-label="Filter inspirations">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search title, @author, tag, effect, or #HEX..."
+        aria-label="Search inspirations"
+      />
+
+      <div class="segmented-bar compact-seg" role="tablist" aria-label="Category filter" id="catControl">
+        <button type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-cat="all">All</button>
+        <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="glass">Glass & Light</button>
+        <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="shader">Shaders & Dither</button>
+        <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="motion">Motion & 3D</button>
+        <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="tools">Tools & Kits</button>
+      </div>
+
+      <select id="tagSelect" class="tag-select" aria-label="Filter by tag">
+        <option value="all">All tags</option>
+      </select>
+
+      <div class="tone-filter-row" role="radiogroup" aria-label="Filter by color tone" id="toneControl">
+        <button type="button" class="tone-dot is-active" data-tone="all" title="All tones" aria-label="All tones"></button>
+        <button type="button" class="tone-dot tone-dark" data-tone="dark" title="Dark obsidian" aria-label="Dark tones"></button>
+        <button type="button" class="tone-dot tone-cobalt" data-tone="cobalt" title="Cobalt blue" aria-label="Cobalt tones"></button>
+        <button type="button" class="tone-dot tone-emerald" data-tone="emerald" title="Emerald & acid" aria-label="Emerald tones"></button>
+        <button type="button" class="tone-dot tone-warm" data-tone="warm" title="Warm amber" aria-label="Warm tones"></button>
+        <button type="button" class="tone-dot tone-light" data-tone="light" title="Gallery light" aria-label="Light tones"></button>
+      </div>
+    </section>
+
+    <!-- Visual Cards Container -->
+    <section class="vault-grid" id="vaultGrid" aria-label="Inspiration items"></section>
+  </main>
+
+  <!-- Shared Modal Backdrop -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+  <!-- 1. Item Detail Lightbox Modal -->
+  <div class="glass-surface modal-dialog detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="modal-top">
+      <div>
+        <h2 id="detailTitle">Inspiration preview</h2>
+        <p class="modal-sub" id="detailMeta"></p>
+      </div>
+      <button type="button" class="ghost-action compact-btn" data-close-modal>Close</button>
+    </div>
+
+    <div class="detail-body">
+      <div class="detail-left">
+        <div class="detail-media">
+          <video id="detailVideo" class="detail-video" autoplay loop muted playsinline hidden></video>
+          <img id="detailImg" alt="Inspiration preview" />
+          <div class="procedural-thumb" id="detailFallback" hidden></div>
+        </div>
+
+        <!-- Motion Study Transport Bar (visible for video/gif items) -->
+        <div class="media-transport" id="detailVideoControls" hidden>
+          <button type="button" class="ghost-action compact-btn" id="detailPlayToggle">Pause</button>
+          <input type="range" class="media-scrubber" id="detailScrubber" min="0" max="1000" value="0" aria-label="Scrub animation timeline" />
+          <span class="mono-num media-time" id="detailTimeReadout">0.0s</span>
+          <div class="segmented-bar compact-seg speed-tabs" role="tablist" aria-label="Playback speed" id="detailSpeedControl">
+            <button type="button" role="tab" aria-selected="false" class="seg-btn" data-speed="0.25">0.25x</button>
+            <button type="button" role="tab" aria-selected="false" class="seg-btn" data-speed="0.5">0.5x</button>
+            <button type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-speed="1">1x</button>
+          </div>
+        </div>
+
+        <!-- Multi-Slide Switcher (visible for multi-video, gallery, or mixed video+photo posts) -->
+        <div class="gallery-bar" id="detailGalleryBar" hidden>
+          <button type="button" class="ghost-action compact-btn" id="galleryPrevBtn">Prev</button>
+          <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Select media slide"></div>
+          <span class="mono-num gallery-counter" id="galleryCounter">1 / 1</span>
+          <button type="button" class="ghost-action compact-btn" id="galleryNextBtn">Next</button>
+        </div>
+
+        <div class="detail-block">
+          <div class="block-head-row">
+            <h3>Extracted palette</h3>
+            <button type="button" class="text-action" id="copyCssVarsBtn">Copy CSS variables</button>
+          </div>
+          <div class="detail-swatches" id="detailSwatches"></div>
+        </div>
+
+        <div class="detail-block">
+          <h3>Tags</h3>
+          <p class="mono-num detail-tags" id="detailTags"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="primary-action" id="copyAiRefBtn">Copy remix ref for AI</button>
+          <a class="ghost-action" id="detailXLink" href="#" target="_blank" rel="noopener noreferrer">Open on X</a>
+          <a class="ghost-action" id="detailExtLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit site</a>
+          <button type="button" class="danger-action" id="deleteItemBtn" hidden>Delete</button>
+        </div>
+      </div>
+
+      <div class="detail-info">
+        <div class="curator-callout" id="detailHighlightBlock" hidden>
+          <span class="callout-label">Curator highlight</span>
+          <p id="detailHighlight"></p>
+        </div>
+
+        <p class="detail-note" id="detailNote"></p>
+
+        <div class="detail-block" id="detailAnatomyBlock" hidden>
+          <div class="anatomy-head">
+            <h3>Design anatomy</h3>
+            <div class="segmented-bar compact-seg anatomy-tabs" role="tablist" aria-label="Select dimension to inspect and copy" id="anatomyDimControl">
+              <button type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-dim="all">All</button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dim="motion">Motion</button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dim="layout">Layout</button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dim="palette">Palette</button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dim="material">Material</button>
+            </div>
+          </div>
+          <dl class="anatomy-list" id="detailAnatomyList"></dl>
+        </div>
+
+        <div class="detail-block" id="detailImplBlock">
+          <h3>Implementation notes</h3>
+          <p id="detailImpl"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Quick Add Inspiration Modal (Supports Ctrl+V screenshot paste!) -->
+  <div class="glass-surface modal-dialog add-modal" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle" hidden>
+    <div class="modal-top">
+      <div>
+        <h2 id="addModalTitle">Add inspiration</h2>
+        <p class="modal-sub" id="addModeHint">Paste an X link and press Ctrl+V anywhere to attach a screenshot.</p>
+      </div>
+      <button type="button" class="ghost-action compact-btn" data-close-modal>Close</button>
+    </div>
+
+    <form class="add-form" id="addForm">
+      <div class="add-grid">
+        <div class="form-col">
+          <label class="field">
+            <span>Source URL (X post or website)</span>
+            <input type="url" id="fUrl" placeholder="https://x.com/handle/status/..." required />
+          </label>
+
+          <label class="field">
+            <span>Title</span>
+            <input type="text" id="fTitle" placeholder="e.g. Frosted Glass Dock Hover" required />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Author / Handle</span>
+              <input type="text" id="fHandle" placeholder="@handle" />
+            </label>
+            <label class="field">
+              <span>External site (optional)</span>
+              <input type="url" id="fExternal" placeholder="https://..." />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Category</span>
+              <select id="fCategory">
+                <option value="glass">Glass & Light</option>
+                <option value="shader">Shaders & Dither</option>
+                <option value="motion" selected>Motion & 3D</option>
+                <option value="tools">Tools & Kits</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Dominant tone</span>
+              <select id="fTone">
+                <option value="dark" selected>Dark obsidian</option>
+                <option value="cobalt">Cobalt blue</option>
+                <option value="emerald">Emerald & acid</option>
+                <option value="warm">Warm amber</option>
+                <option value="light">Gallery light</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Tags (comma separated)</span>
+            <input type="text" id="fTags" placeholder="liquid-glass, hover, 3d, footer" />
+          </label>
+        </div>
+
+        <div class="form-col">
+          <div class="paste-zone" id="pasteZone" tabindex="0">
+            <img id="pastePreview" alt="Preview of attached screenshot" hidden />
+            <div class="paste-prompt" id="pastePrompt">
+              <strong>Drop image, upload, or press Ctrl+V</strong>
+              <span>Palette HEX swatches extract automatically</span>
+            </div>
+            <input type="file" id="fImageInput" accept="image/*" hidden />
+          </div>
+
+          <div class="palette-strip" id="addPalettePreview"></div>
+
+          <label class="field">
+            <span>Curator highlight (why you saved it)</span>
+            <input type="text" id="fHighlight" placeholder="原帖点出的核心亮点，如：只移动变化字符 / 竖棱玻璃折射..." />
+          </label>
+
+          <label class="field">
+            <span>Visual note</span>
+            <textarea id="fNote" rows="2" placeholder="一句话描述这个视觉/动效打动你的点..."></textarea>
+          </label>
+
+          <label class="field">
+            <span>Implementation hint for AI (optional)</span>
+            <textarea id="fImpl" rows="2" placeholder="CSS backdrop-filter, WebGL shader, spring physics..."></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-actions form-footer">
+        <button type="submit" class="primary-action" id="saveItemBtn">Save to local Vault</button>
+        <button type="button" class="ghost-action" id="copyJsonEntryBtn">Copy JSON for AI</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 3. X Quick Capture & AI Agent Guide Modal -->
+  <div class="glass-surface modal-dialog guide-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+    <div class="modal-top">
+      <div>
+        <h2 id="guideTitle">Capture from X & use with AI</h2>
+        <p class="modal-sub">Three effortless ways to save references while browsing X, plus how any AI agent reads this library.</p>
+      </div>
+      <button type="button" class="ghost-action compact-btn" data-close-modal>Close</button>
+    </div>
+
+    <div class="guide-sections">
+      <div class="guide-block">
+        <h3>1. One-click browser Bookmarklet (fastest while reading an X post)</h3>
+        <p>Start the local server with <code>scripts/start-vault.ps1</code>, then drag this button to your browser bookmarks bar. Click it on any X post page to capture the tweet, cover image, and HEX palette straight into your vault.</p>
+        <div class="guide-action-row">
+          <a class="primary-action bookmarklet-pill" id="bookmarkletLink" href="#">+ Save to Vault</a>
+          <button type="button" class="ghost-action compact-btn" id="copyBookmarkletBtn">Copy bookmarklet code</button>
+        </div>
+      </div>
+
+      <div class="guide-block">
+        <h3>2. Zero-friction X Bookmarks batch sync via Ego Lite</h3>
+        <p>Bookmark posts normally on X while browsing. Anytime later, keep your X Bookmarks tab open in Ego Lite and run:</p>
+        <pre class="code-box"><code id="egoSyncCmd">node "&lt;SKILL_DIR&gt;/scripts/ingest-x-urls.mjs" --vault "__VAULT_ROOT__" --file ./x-bookmarks-export.json --max 25</code></pre>
+        <button type="button" class="text-action" id="copyEgoCmdBtn">Copy sync command</button>
+      </div>
+
+      <div class="guide-block">
+        <h3>3. Ask any AI Agent to search this vault during design tasks</h3>
+        <p>Point Antigravity, Claude Code, Codex, or Cursor to <code>__VAULT_ROOT__</code>. It will read <code>AGENTS.md</code> and <code>data/index-compact.md</code> / <code>data/index.md</code> automatically:</p>
+        <pre class="code-box"><code id="aiUsagePrompt">先阅读 __VAULT_ROOT__/AGENTS.md 和 data/index-compact.md（或 data/index.md），按维度挑选 2-3 个不同灵感参考（只借用各自的动效/排布/色调/材质之一，不要整页照搬），并查看对应本地缩略图与 HEX 色卡后再开始设计。</code></pre>
+        <button type="button" class="text-action" id="copyAiPromptBtn">Copy AI instruction</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

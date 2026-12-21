@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.log
+.pending-*.json
+.harvested-urls.json
+.staging-thumbs/
+.design-vault.json
+design-vault/
+x-bookmarks-export.json
