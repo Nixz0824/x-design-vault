@@ -81,12 +81,13 @@ node "<SKILL_DIR>/scripts/ingest-x-urls.mjs" --vault "<VAULT>" --file "<VAULT>/.
 Optional flags: `--since YYYY-MM-DD`, `--until YYYY-MM-DD`, `--max-bitrate 1600000` (default crisp ~720p stream saving 40–60% disk space), `--probe` (dry-run count/date check).
 This browser-independent Node.js engine downloads **all** videos, looping GIF `.mp4`s, and companion photos per tweet into `<VAULT>/assets/media/` (as typed `media.items[]`), downloads cover thumbnails to `<VAULT>/.staging-thumbs/`, extracts 5-color HEX palettes via [extract-palette.py](./scripts/extract-palette.py), and writes `<VAULT>/.pending-harvest.json`.
 
-### Step C — Curate, Visually Inspect & Deconstruct Anatomy
+### Step C — Curate, Capture Repo/Comment Links, Visually Inspect & Deconstruct Anatomy
 1. Read `<VAULT>/.pending-harvest.json`. Filter out non-design noise and merge quote/parent tweets covering the same project.
-2. **Read the tweet text first** to extract the creator/curator's exact highlight into `anatomy.curator_highlight`.
-3. **Inspect every kept thumbnail visually** with your image reader before writing metadata.
-4. Move kept thumbnails from `<VAULT>/.staging-thumbs/` to `<VAULT>/assets/thumbs/<clean-id>.<ext>`, prepend curated entries (including `media` and `anatomy`) to `<VAULT>/data/catalog.json` following [schema.md](./references/schema.md), and delete staging files (`.pending-harvest.json`, `.staging-thumbs/`, `.urls.json`).
-5. **Rebuild offline & AI mirrors**:
+2. **Capture open-source repo & comment links (`repo` + `external`)**: `ingest-x-urls.mjs` automatically extracts GitHub/GitLab/npm/CodePen links into `repo` and live demos/docs/templates into `external` from both the main tweet and quoted tweet. Whenever a candidate has `hasCommentLinkHint: true` (e.g. *"link in comments / reply / thread / open source"*) and no `repo` yet, check the author's first 1–3 replies (via Ego Lite / built-in browser / Computer Use) and save any discovered repository URL in `repo` or free template/demo URL in `external`.
+3. **Read the tweet text first** to extract the creator/curator's exact highlight into `anatomy.curator_highlight`.
+4. **Inspect every kept thumbnail visually** with your image reader before writing metadata.
+5. Move kept thumbnails from `<VAULT>/.staging-thumbs/` to `<VAULT>/assets/thumbs/<clean-id>.<ext>`, prepend curated entries (including `repo`, `external`, `media`, and `anatomy`) to `<VAULT>/data/catalog.json` following [schema.md](./references/schema.md), and delete staging files (`.pending-harvest.json`, `.staging-thumbs/`, `.urls.json`).
+6. **Rebuild offline & AI mirrors**:
    ```bash
    node "<SKILL_DIR>/scripts/rebuild-index.mjs" "<VAULT>"
    ```

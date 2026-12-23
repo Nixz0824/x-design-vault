@@ -51,6 +51,7 @@
 | Feature | What It Solves / 解决什么痛点 | How It Works / 实现亮点 |
 | :--- | :--- | :--- |
 | **Multi-Video Slow-Mo** | 静态缩略图根本看不出动效曲线，原帖被删就彻底丢失 | 通过 `api.fxtwitter.com` 抓取 `media.all` 全部视频/GIF/配图到本地 `assets/media/`，本地服务支持 HTTP `206 Byte-Range` 流畅拖拽与 `0.25×` 慢放 |
+| **Repo & Comment Links** | 作者常把 GitHub 仓库、npm 包或免费模板藏在正文或评论区 | 自动分离 `repo`（GitHub/GitLab/npm/CodePen）与 `external`（在线演示/模板），提示并补扫作者评论区；卡片直接展示 `Repo ↗` 徽章并写入 AI 索引 |
 | **Anti-Cloning Remix** | 直接把参考链接丢给 AI，AI 经常整页 1:1 照搬 | 每条灵感强制拆解 6 维度原子档案，AI 编码前必须声明跨 **2–3 条灵感**的 **Remix Recipe**，只借局部、绝不照抄 |
 | **4-Tier Pluggable Adapters** | 不同用户用不同 Agent 和浏览器，不该绑死某一款工具 | URL 获取与媒体入库彻底解耦：支持 **Ego Lite**、**内置浏览器 / Computer Use / Playwright**、**任意浏览器控制台一键导出**、**零浏览器直贴 URL** |
 | **Large Backlog Safeguard** | X 书签攒了三五年几百条，直接全拉会限流且爆上下文 | 同步前先轻量 `--probe`（零媒体下载），新增 **> 25 条**自动暂停并询问范围：按最近收藏条数（`--max`）或时间段（`--since`）分批断点入库 |

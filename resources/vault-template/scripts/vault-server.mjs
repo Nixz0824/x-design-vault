@@ -164,6 +164,7 @@ const server = http.createServer(async (req, res) => {
         author: String(body.author || body.handle || "Curated").trim(),
         handle: String(body.handle || "@web").trim(),
         url: String(body.url || "").trim(),
+        repo: String(body.repo || "").trim(),
         external: String(body.external || "").trim(),
         category: ["glass", "shader", "motion", "tools"].includes(body.category) ? body.category : "motion",
         tone: ["dark", "cobalt", "emerald", "warm", "light"].includes(body.tone) ? body.tone : "dark",

@@ -1,8 +1,8 @@
-# Design Vault Schema (v2.1 — Multi-Media & Atomic Anatomy)
+# Design Vault Schema (v2.2 — Multi-Media, Open-Source Repos & Atomic Anatomy)
 
 ## Single Source of Truth
 
-Edit only `<VAULT>/data/catalog.json`. Regenerate `data/catalog.js` and `data/index.md` via:
+Edit only `<VAULT>/data/catalog.json`. Regenerate `data/catalog.js`, `data/index-compact.md`, and `data/index.md` via:
 ```bash
 node "<SKILL_DIR>/scripts/rebuild-index.mjs" "<VAULT>"
 ```
@@ -16,7 +16,8 @@ node "<SKILL_DIR>/scripts/rebuild-index.mjs" "<VAULT>"
   "author": "Creator name or site name",
   "handle": "@x_handle or domain.com",
   "url": "https://x.com/handle/status/... or https://website.com/...",
-  "external": "https://optional-demo-url",
+  "repo": "https://github.com/owner/repo (optional open-source repo / npm / CodePen from post or author replies)",
+  "external": "https://optional-live-demo-or-template-url",
   "category": "glass | shader | motion | tools",
   "tone": "dark | cobalt | emerald | warm | light",
   "tags": ["lowercase-kebab-tag", "second-tag"],

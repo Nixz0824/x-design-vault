@@ -31,6 +31,7 @@
       item.handle,
       item.note,
       item.implementation_notes,
+      item.repo,
       item.external,
       a.curator_highlight,
       a.layout,
@@ -91,6 +92,7 @@
   const detailSwatches = document.getElementById("detailSwatches");
   const detailTags = document.getElementById("detailTags");
   const detailXLink = document.getElementById("detailXLink");
+  const detailRepoLink = document.getElementById("detailRepoLink");
   const detailExtLink = document.getElementById("detailExtLink");
   const copyCssVarsBtn = document.getElementById("copyCssVarsBtn");
   const copyAiRefBtn = document.getElementById("copyAiRefBtn");
@@ -106,6 +108,7 @@
   const fUrl = document.getElementById("fUrl");
   const fTitle = document.getElementById("fTitle");
   const fHandle = document.getElementById("fHandle");
+  const fRepo = document.getElementById("fRepo");
   const fExternal = document.getElementById("fExternal");
   const fCategory = document.getElementById("fCategory");
   const fTone = document.getElementById("fTone");
@@ -200,6 +203,7 @@
         dim === "palette" ? `Palette HEX: ${(item.palette || []).join(", ")}` : "",
         a.avoid_cloning ? `Avoid Cloning: ${a.avoid_cloning}` : "",
         `Local Visual Reference: ${absThumb}`,
+        item.repo ? `Open-Source Repo: ${item.repo}` : "",
         `Source: ${item.url}`
       ]
         .filter(Boolean)
@@ -218,6 +222,8 @@
       a.borrow_when ? `Borrow When: ${a.borrow_when}` : "",
       a.avoid_cloning ? `Avoid Cloning: ${a.avoid_cloning}` : "",
       item.implementation_notes ? `Implementation Blueprint: ${item.implementation_notes}` : "",
+      item.repo ? `Open-Source Repo: ${item.repo}` : "",
+      item.external ? `Live Demo / Site: ${item.external}` : "",
       `Source: ${item.url}`
     ]
       .filter(Boolean)
@@ -459,6 +465,14 @@
     detailTags.textContent = (item.tags || []).map((t) => `#${t}`).join("  ");
     detailXLink.href = item.url || "#";
     detailXLink.hidden = !item.url;
+    if (detailRepoLink) {
+      if (item.repo) {
+        detailRepoLink.href = item.repo;
+        detailRepoLink.hidden = false;
+      } else {
+        detailRepoLink.hidden = true;
+      }
+    }
     if (item.external) {
       detailExtLink.href = item.external;
       detailExtLink.hidden = false;
@@ -631,8 +645,19 @@
     xA.href = item.url || "#";
     xA.target = "_blank";
     xA.rel = "noopener noreferrer";
-    xA.textContent = item.external ? "X / Site" : "X post";
+    xA.textContent = item.external && !item.repo ? "X / Site" : "X post";
     leftMeta.appendChild(xA);
+
+    if (item.repo) {
+      const repoA = document.createElement("a");
+      repoA.className = "card-repo-link";
+      repoA.href = item.repo;
+      repoA.target = "_blank";
+      repoA.rel = "noopener noreferrer";
+      repoA.textContent = "Repo ↗";
+      repoA.title = item.repo;
+      leftMeta.appendChild(repoA);
+    }
 
     if (m && Array.isArray(m.items) && m.items.length > 1) {
       const vCount = m.items.filter((x) => x.kind === "video" || x.kind === "gif").length;
@@ -834,6 +859,7 @@
       author: handle.replace(/^@/, ""),
       handle,
       url: fUrl.value.trim(),
+      repo: fRepo ? fRepo.value.trim() : "",
       external: fExternal.value.trim(),
       category: fCategory.value,
       tone: fTone.value,

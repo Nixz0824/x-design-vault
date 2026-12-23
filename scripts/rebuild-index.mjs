@@ -70,7 +70,11 @@ lines.push(``, `## Atomic Design Anatomy (Borrow by Dimension)`, ``);
 for (const item of items) {
   const a = item.anatomy || {};
   lines.push(`### \`${item.id}\` — ${item.title}`);
-  lines.push(`- **Author**: ${item.author} (${item.handle}) | **Source**: ${item.url}${item.external && item.external !== item.url ? ` | **Site**: ${item.external}` : ""}`);
+  lines.push(
+    `- **Author**: ${item.author} (${item.handle}) | **Source**: ${item.url}` +
+      `${item.repo ? ` | **Repo**: ${item.repo}` : ""}` +
+      `${item.external && item.external !== item.url && item.external !== item.repo ? ` | **Site**: ${item.external}` : ""}`
+  );
   lines.push(`- **Tags**: ${(item.tags || []).join(", ")} | **Tone**: ${item.tone} | **Palette**: ${(item.palette || []).join(", ")}`);
   if (item.thumb) lines.push(`- **Local Thumbnail**: \`${item.thumb}\``);
   if (item.media?.items?.length) {
@@ -99,14 +103,15 @@ const compactLines = [
   `> Updated: ${catalog.updated_at || "unknown"} | Two-tier lookup: scan this compact directory first to shortlist 2–3 distinct IDs across different dimensions, then read only those IDs' full \`anatomy\` in \`data/catalog.json\` (or \`data/index.md\`).`,
   `> Top tags: ${topTags || "(none yet)"}`,
   ``,
-  `| ID | Title | Cat | Tone | Tags | Curator Highlight | Thumb |`,
-  `| :--- | :--- | :--- | :--- | :--- | :--- | :--- |`
+  `| ID | Title | Cat | Tone | Tags | Repo / Site | Curator Highlight | Thumb |`,
+  `| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |`
 ];
 for (const item of items) {
   const tagsShort = (item.tags || []).slice(0, 4).join(", ");
   const hi = (item.anatomy?.curator_highlight || item.note || "").replace(/\|/g, "/").replace(/\s+/g, " ").slice(0, 96);
   const thumb = item.thumb ? `\`${item.thumb}\`` : "—";
-  compactLines.push(`| \`${item.id}\` | ${item.title} (${item.handle}) | ${item.category} | ${item.tone} | ${tagsShort} | ${hi} | ${thumb} |`);
+  const linkCell = item.repo ? `[Repo](${item.repo})` : item.external ? `[Site](${item.external})` : "—";
+  compactLines.push(`| \`${item.id}\` | ${item.title} (${item.handle}) | ${item.category} | ${item.tone} | ${tagsShort} | ${linkCell} | ${hi} | ${thumb} |`);
 }
 await fs.writeFile(compactMdPath, compactLines.join("\n"), "utf8");
 

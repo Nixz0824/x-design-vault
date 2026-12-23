@@ -142,6 +142,7 @@
         <div class="modal-actions">
           <button type="button" class="primary-action" id="copyAiRefBtn">Copy remix ref for AI</button>
           <a class="ghost-action" id="detailXLink" href="#" target="_blank" rel="noopener noreferrer">Open on X</a>
+          <a class="ghost-action repo-action" id="detailRepoLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Repo</a>
           <a class="ghost-action" id="detailExtLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit site</a>
           <button type="button" class="danger-action" id="deleteItemBtn" hidden>Delete</button>
         </div>
@@ -206,10 +207,15 @@
               <input type="text" id="fHandle" placeholder="@handle" />
             </label>
             <label class="field">
-              <span>External site (optional)</span>
-              <input type="url" id="fExternal" placeholder="https://..." />
+              <span>Open-source repo (optional)</span>
+              <input type="url" id="fRepo" placeholder="https://github.com/owner/repo" />
             </label>
           </div>
+
+          <label class="field">
+            <span>External site / demo / template (optional)</span>
+            <input type="url" id="fExternal" placeholder="https://..." />
+          </label>
 
           <div class="field-row">
             <label class="field">

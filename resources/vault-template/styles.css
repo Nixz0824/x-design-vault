@@ -552,6 +552,35 @@ img {
   color: #ffffff;
 }
 
+.card-repo-link {
+  color: var(--accent-emerald) !important;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(94, 230, 181, 0.1);
+  border: 1px solid rgba(94, 230, 181, 0.28);
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.card-repo-link:hover {
+  background: rgba(94, 230, 181, 0.2);
+  border-color: rgba(94, 230, 181, 0.52);
+  color: #ffffff !important;
+}
+
+.repo-action {
+  color: #9bf2d1 !important;
+  border-color: rgba(94, 230, 181, 0.34) !important;
+  background: rgba(94, 230, 181, 0.1) !important;
+}
+
+.repo-action:hover {
+  background: rgba(94, 230, 181, 0.2) !important;
+  border-color: rgba(94, 230, 181, 0.56) !important;
+  color: #ffffff !important;
+}
+
 .empty-state {
   grid-column: 1 / -1;
   padding: 3rem 1.5rem;

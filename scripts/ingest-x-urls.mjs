@@ -66,6 +66,32 @@ function extractStatusInfo(rawUrl) {
   };
 }
 
+function isRepoUrl(u) {
+  return /^https?:\/\/(?:www\.)?(?:github\.com|gitlab\.com|codeberg\.org|npmjs\.com|codepen\.io|codesandbox\.io|stackblitz\.com)\//i.test(String(u || ""));
+}
+
+function collectLinksFromTweet(tweet, extraLinks = []) {
+  const raw = [];
+  for (const src of [tweet, tweet?.quote]) {
+    if (!src) continue;
+    for (const f of src.raw_text?.facets || []) {
+      if (f.type === "url" && f.replacement) raw.push(f.replacement);
+    }
+    const text = src.text || "";
+    const plain = text.match(/https?:\/\/[^\s)\]]+|(?:github|gitlab)\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/gi) || [];
+    for (const u of plain) raw.push(u.startsWith("http") ? u : `https://${u}`);
+  }
+  for (const u of extraLinks || []) {
+    if (typeof u === "string" && u.startsWith("http")) raw.push(u);
+  }
+  const cleaned = [...new Set(raw.map((u) => u.replace(/[.,;!?—…]+$/, "")))]
+    .filter((u) => !/x\.com\/|twitter\.com\/|t\.co\/|pic\.twitter\.com/i.test(u));
+
+  const repo = cleaned.find((u) => isRepoUrl(u)) || "";
+  const external = cleaned.find((u) => u !== repo && !isRepoUrl(u)) || "";
+  return { repo, external, allLinks: cleaned };
+}
+
 // Cross-platform HTTP JSON fetch with automatic Windows WinINet proxy fallback
 async function fetchJsonCrossPlatform(url) {
   try {
@@ -325,8 +351,11 @@ for (const input of rawInputs) {
   }
 
   const palette = await extractPalette(stagingThumb);
-  const externalLink =
-    tweet.raw_text?.facets?.find((f) => f.type === "url" && f.replacement && !f.replacement.includes("x.com"))?.replacement || "";
+  const { repo, external: externalLink, allLinks } = collectLinksFromTweet(tweet, input.replyLinks || []);
+  const combinedText = `${tweet.text || ""} ${tweet.quote?.text || ""}`;
+  const hasCommentLinkHint =
+    !repo &&
+    /(?:comment|reply|thread|below|github|repo|open[- ]?source|free template|评论区|开源|仓库)/i.test(combinedText);
 
   let media = null;
   if (mediaItems.length > 0) {
@@ -337,7 +366,10 @@ for (const input of rawInputs) {
   candidates.push({
     suggestedId,
     url: info.url,
+    repo,
     external: externalLink,
+    allLinks,
+    hasCommentLinkHint,
     author: tweet.author?.name || input.author || info.handle,
     handle: info.handle,
     tweetText: tweet.text || input.text || "",
