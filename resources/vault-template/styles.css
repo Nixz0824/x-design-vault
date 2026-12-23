@@ -596,6 +596,11 @@ img {
 }
 
 /* Modals */
+html.is-modal-open,
+body.is-modal-open {
+  overflow: hidden;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -603,6 +608,7 @@ img {
   background: rgba(3, 5, 10, 0.72);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  overscroll-behavior: contain;
 }
 
 .modal-dialog {
@@ -614,6 +620,7 @@ img {
   width: min(980px, 95vw);
   max-height: 90vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1.35rem;
 }
 

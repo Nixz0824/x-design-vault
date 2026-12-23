@@ -312,10 +312,17 @@
   }
 
   function openModal(el) {
+    if (!document.body.classList.contains("is-modal-open")) {
+      const sbw = window.innerWidth - document.documentElement.clientWidth;
+      if (sbw > 0) document.body.style.paddingRight = `${sbw}px`;
+      document.documentElement.classList.add("is-modal-open");
+      document.body.classList.add("is-modal-open");
+    }
     backdrop.hidden = false;
     detailModal.hidden = el !== detailModal;
     addModal.hidden = el !== addModal;
     guideModal.hidden = el !== guideModal;
+    if (el) el.scrollTop = 0;
   }
 
   function stopDetailVideo() {
@@ -332,6 +339,9 @@
     detailModal.hidden = true;
     addModal.hidden = true;
     guideModal.hidden = true;
+    document.documentElement.classList.remove("is-modal-open");
+    document.body.classList.remove("is-modal-open");
+    document.body.style.paddingRight = "";
   }
 
   function renderDetailSlide() {
