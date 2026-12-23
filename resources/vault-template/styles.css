@@ -596,9 +596,19 @@ img {
 }
 
 /* Modals */
-html.is-modal-open,
+html.is-modal-open {
+  overflow: hidden !important;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
 body.is-modal-open {
-  overflow: hidden;
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none;
 }
 
 .modal-backdrop {

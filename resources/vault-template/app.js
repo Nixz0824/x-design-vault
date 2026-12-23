@@ -311,12 +311,20 @@
     });
   }
 
+  let lockedScrollY = 0;
+
+  function getActiveModal() {
+    return [detailModal, addModal, guideModal].find((m) => m && !m.hidden) || null;
+  }
+
   function openModal(el) {
     if (!document.body.classList.contains("is-modal-open")) {
+      lockedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
       const sbw = window.innerWidth - document.documentElement.clientWidth;
       if (sbw > 0) document.body.style.paddingRight = `${sbw}px`;
       document.documentElement.classList.add("is-modal-open");
       document.body.classList.add("is-modal-open");
+      document.body.style.top = `-${lockedScrollY}px`;
     }
     backdrop.hidden = false;
     detailModal.hidden = el !== detailModal;
@@ -334,15 +342,44 @@
   }
 
   function closeModals() {
+    const wasLocked = document.body.classList.contains("is-modal-open");
     stopDetailVideo();
     backdrop.hidden = true;
     detailModal.hidden = true;
     addModal.hidden = true;
     guideModal.hidden = true;
-    document.documentElement.classList.remove("is-modal-open");
-    document.body.classList.remove("is-modal-open");
-    document.body.style.paddingRight = "";
+    if (wasLocked) {
+      document.documentElement.classList.remove("is-modal-open");
+      document.body.classList.remove("is-modal-open");
+      document.body.style.top = "";
+      document.body.style.paddingRight = "";
+      window.scrollTo(0, lockedScrollY);
+    }
   }
+
+  // Prevent wheel scroll-chaining to the background page when a modal is open
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if (backdrop.hidden) return;
+      const active = getActiveModal();
+      if (!active || !active.contains(e.target)) {
+        e.preventDefault();
+        return;
+      }
+      const canScroll = active.scrollHeight > active.clientHeight + 1;
+      if (!canScroll) {
+        e.preventDefault();
+        return;
+      }
+      const atTop = active.scrollTop <= 0 && e.deltaY < 0;
+      const atBottom = active.scrollTop + active.clientHeight >= active.scrollHeight - 1 && e.deltaY > 0;
+      if (atTop || atBottom) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
 
   function renderDetailSlide() {
     const slide = activeGallerySlides[activeSlideIdx];
