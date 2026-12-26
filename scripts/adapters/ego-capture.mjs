@@ -39,7 +39,7 @@ if (/^https?:\/\/(?:x|twitter)\.com\/[^/]+\/status\/\d+/i.test(targetUrlParam)) 
     let page = null;
     if (targetUrlParam) {
       task = await (typeof createTaskSpace === "function" ? createTaskSpace("x-design-vault-capture") : taskSpace("x-design-vault-capture"));
-      page = task.page("p1");
+      page = typeof task.newPage === "function" ? await task.newPage() : task.page("p1");
       await page.goto(targetUrlParam, { timeout: 25000 });
       await page.waitForTimeout(1600);
     } else {

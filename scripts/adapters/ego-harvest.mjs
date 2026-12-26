@@ -31,7 +31,7 @@ const catalog = JSON.parse(await fs.readFile(catalogPath, "utf8"));
 const existingUrls = new Set((catalog.items || []).map((x) => x.url));
 
 const task = await (typeof createTaskSpace === "function" ? createTaskSpace("x-design-vault-harvest") : taskSpace("x-design-vault-harvest"));
-const page = task.page("p1");
+const page = typeof task.newPage === "function" ? await task.newPage() : task.page("p1");
 
 const collected = new Map();
 try {
