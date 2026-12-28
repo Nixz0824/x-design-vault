@@ -20,7 +20,7 @@ const jsOut = `// Auto-generated from data/catalog.json — do not edit manually
 await fs.writeFile(catalogJsPath, jsOut, "utf8");
 
 const catLabels = {
-  glass: "Glass & Light",
+  glass: "Surface & Glass",
   shader: "Shaders & Dither",
   motion: "Motion & 3D",
   tools: "Tools & Kits"
@@ -77,6 +77,7 @@ for (const item of items) {
   }
   if (a.curator_highlight) lines.push(`- **Curator Highlight (原帖侧重点)**: ${a.curator_highlight}`);
   if (a.layout) lines.push(`- **Layout (界面排布)**: ${a.layout}`);
+  if (a.typography) lines.push(`- **Typography (字体排印)**: ${a.typography}`);
   if (a.palette_mood) lines.push(`- **Palette & Mood (色调与情绪)**: ${a.palette_mood}`);
   if (a.material) lines.push(`- **Material (材质与肌理)**: ${a.material}`);
   if (a.motion) lines.push(`- **Motion (动画变化过程)**: ${a.motion}`);

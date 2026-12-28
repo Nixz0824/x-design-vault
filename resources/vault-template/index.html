@@ -61,7 +61,7 @@
 
       <div class="segmented-bar compact-seg" role="tablist" aria-label="Category filter" id="catControl">
         <button type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-cat="all">All</button>
-        <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="glass">Glass & Light</button>
+        <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="glass">Surface &amp; Glass</button>
         <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="shader">Shaders & Dither</button>
         <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="motion">Motion & 3D</button>
         <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cat="tools">Tools & Kits</button>
@@ -163,6 +163,7 @@
               <button type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-dim="all">All</button>
               <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dim="motion">Motion</button>
               <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dim="layout">Layout</button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dim="typography" id="anatomyTypeTab" hidden>Type</button>
               <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dim="palette">Palette</button>
               <button type="button" role="tab" aria-selected="false" class="seg-btn" data-dim="material">Material</button>
             </div>
@@ -221,7 +222,7 @@
             <label class="field">
               <span>Category</span>
               <select id="fCategory">
-                <option value="glass">Glass & Light</option>
+                <option value="glass">Surface &amp; Glass</option>
                 <option value="shader">Shaders & Dither</option>
                 <option value="motion" selected>Motion & 3D</option>
                 <option value="tools">Tools & Kits</option>
@@ -240,8 +241,8 @@
           </div>
 
           <label class="field">
-            <span>Tags (comma separated)</span>
-            <input type="text" id="fTags" placeholder="liquid-glass, hover, 3d, footer" />
+            <span>Tags (2–4 canonical tags, comma separated)</span>
+            <input type="text" id="fTags" placeholder="glass-refraction, micro-interaction, cards, hero" />
           </label>
         </div>
 

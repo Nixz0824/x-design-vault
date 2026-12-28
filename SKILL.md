@@ -16,7 +16,7 @@ description: >-
 
 # X & Web Design Inspiration Vault (`x-design-vault`)
 
-Read [schema.md](./references/schema.md) when editing `data/catalog.json`, [adapters.md](./references/adapters.md) to pick the best X bookmark acquisition path for your environment, and [pitfalls.md](./references/pitfalls.md) for cross-platform proxy/offline tips.
+Read [schema.md](./references/schema.md) when editing `data/catalog.json`, [design-lexicon.md](./references/design-lexicon.md) for plain-language craft terms and the 26-tag controlled vocabulary, [adapters.md](./references/adapters.md) to pick the best X bookmark acquisition path for your environment, and [pitfalls.md](./references/pitfalls.md) for cross-platform proxy/offline tips.
 
 ## Vault Discovery & First-Run Onboarding (Zero-to-One)
 
@@ -86,7 +86,7 @@ This browser-independent Node.js engine downloads **all** videos, looping GIF `.
 2. **Capture open-source repo & comment links (`repo` + `external`)**: `ingest-x-urls.mjs` automatically extracts GitHub/GitLab/npm/CodePen links into `repo` and live demos/docs/templates into `external` from both the main tweet and quoted tweet. Whenever a candidate has `hasCommentLinkHint: true` (e.g. *"link in comments / reply / thread / open source"*) and no `repo` yet, check the author's first 1–3 replies (via Ego Lite / built-in browser / Computer Use) and save any discovered repository URL in `repo` or free template/demo URL in `external`.
 3. **Read the tweet text first** to extract the creator/curator's exact highlight into `anatomy.curator_highlight`.
 4. **Inspect every kept thumbnail visually** with your image reader before writing metadata.
-5. Move kept thumbnails from `<VAULT>/.staging-thumbs/` to `<VAULT>/assets/thumbs/<clean-id>.<ext>`, prepend curated entries (including `repo`, `external`, `media`, and `anatomy`) to `<VAULT>/data/catalog.json` following [schema.md](./references/schema.md), and delete staging files (`.pending-harvest.json`, `.staging-thumbs/`, `.urls.json`).
+5. Move kept thumbnails from `<VAULT>/.staging-thumbs/` to `<VAULT>/assets/thumbs/<clean-id>.<ext>`, prepend curated entries (including `repo`, `external`, `media`, and `anatomy` with optional `typography`) to `<VAULT>/data/catalog.json` following [schema.md](./references/schema.md) and [design-lexicon.md](./references/design-lexicon.md) (use **2–4 tags strictly from the 26 canonical tags**, and write concrete observable design cues instead of vague fluff), and delete staging files (`.pending-harvest.json`, `.staging-thumbs/`, `.urls.json`).
 6. **Rebuild offline & AI mirrors**:
    ```bash
    node "<SKILL_DIR>/scripts/rebuild-index.mjs" "<VAULT>"

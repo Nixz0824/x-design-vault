@@ -52,7 +52,7 @@
 | :--- | :--- | :--- |
 | **Multi-Video Slow-Mo** | 静态缩略图根本看不出动效曲线，原帖被删就彻底丢失 | 通过 `api.fxtwitter.com` 抓取 `media.all` 全部视频/GIF/配图到本地 `assets/media/`，本地服务支持 HTTP `206 Byte-Range` 流畅拖拽与 `0.25×` 慢放 |
 | **Repo & Comment Links** | 作者常把 GitHub 仓库、npm 包或免费模板藏在正文或评论区 | 自动分离 `repo`（GitHub/GitLab/npm/CodePen）与 `external`（在线演示/模板），提示并补扫作者评论区；卡片直接展示 `Repo ↗` 徽章并写入 AI 索引 |
-| **Anti-Cloning Remix** | 直接把参考链接丢给 AI，AI 经常整页 1:1 照搬 | 每条灵感强制拆解 6 维度原子档案，AI 编码前必须声明跨 **2–3 条灵感**的 **Remix Recipe**，只借局部、绝不照抄 |
+| **Anti-Cloning Remix** | 直接把参考链接丢给 AI，AI 经常整页 1:1 照搬或堆砌空洞口水话 | 内置 [design-lexicon.md](./references/design-lexicon.md) 通俗精准设计词典 + **26 个受控核心分组标签**，按 5 大视觉维度拆解，AI 编码前必须声明跨 **2–3 条灵感**的 **Remix Recipe** |
 | **4-Tier Pluggable Adapters** | 不同用户用不同 Agent 和浏览器，不该绑死某一款工具 | URL 获取与媒体入库彻底解耦：支持 **Ego Lite**、**内置浏览器 / Computer Use / Playwright**、**任意浏览器控制台一键导出**、**零浏览器直贴 URL** |
 | **Large Backlog Safeguard** | X 书签攒了三五年几百条，直接全拉会限流且爆上下文 | 同步前先轻量 `--probe`（零媒体下载），新增 **> 25 条**自动暂停并询问范围：按最近收藏条数（`--max`）或时间段（`--since`）分批断点入库 |
 | **Built for 1,000+ Items** | 灵感库养大后前端卡顿、磁盘爆炸、AI 读库爆 Token | 前端 36 卡增量渲染 + 8 路视频 LRU 回收；视频默认精选 ~720p（`≤ 1.6 Mbps`）省 40–60% 空间；生成 **两级 AI 索引**（`index-compact.md` 缩小近 6 倍） |
@@ -188,7 +188,8 @@ x-design-vault/
 ├── docs/
 │   └── images/                          # Hero banner & synthetic Liquid Glass UI screenshots
 ├── references/
-│   ├── schema.md                        # v2.1 catalog.json schema (multi-video items[] + atomic anatomy)
+│   ├── schema.md                        # v2.3 catalog.json schema (multi-video, repo, optional typography)
+│   ├── design-lexicon.md                # Plain-language craft terms & 26-tag controlled vocabulary
 │   ├── adapters.md                      # 4-tier pluggable browser acquisition adapters
 │   └── pitfalls.md                      # Cross-platform proxy, MP4 206 streaming & file:// offline tips
 ├── scripts/

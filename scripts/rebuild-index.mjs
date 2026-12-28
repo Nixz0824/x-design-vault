@@ -28,7 +28,7 @@ const jsOut = `// Auto-generated from data/catalog.json — do not edit manually
 await fs.writeFile(catalogJsPath, jsOut, "utf8");
 
 const catLabels = {
-  glass: "Glass & Light",
+  glass: "Surface & Glass",
   shader: "Shaders & Dither",
   motion: "Motion & 3D",
   tools: "Tools & Kits"
@@ -85,6 +85,7 @@ for (const item of items) {
   }
   if (a.curator_highlight) lines.push(`- **Curator Highlight**: ${a.curator_highlight}`);
   if (a.layout) lines.push(`- **Layout**: ${a.layout}`);
+  if (a.typography) lines.push(`- **Typography**: ${a.typography}`);
   if (a.palette_mood) lines.push(`- **Palette & Mood**: ${a.palette_mood}`);
   if (a.material) lines.push(`- **Material**: ${a.material}`);
   if (a.motion) lines.push(`- **Motion**: ${a.motion}`);

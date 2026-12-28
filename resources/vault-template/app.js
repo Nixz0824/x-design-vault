@@ -35,6 +35,7 @@
       item.external,
       a.curator_highlight,
       a.layout,
+      a.typography,
       a.palette_mood,
       a.material,
       a.motion,
@@ -87,6 +88,7 @@
   const detailAnatomyBlock = document.getElementById("detailAnatomyBlock");
   const detailAnatomyList = document.getElementById("detailAnatomyList");
   const anatomyDimControl = document.getElementById("anatomyDimControl");
+  const anatomyTypeTab = document.getElementById("anatomyTypeTab");
   const detailImplBlock = document.getElementById("detailImplBlock");
   const detailImpl = document.getElementById("detailImpl");
   const detailSwatches = document.getElementById("detailSwatches");
@@ -184,9 +186,18 @@
   const DIM_META = {
     motion: { key: "motion", label: "Motion", cta: "Copy motion ref for AI" },
     layout: { key: "layout", label: "Layout", cta: "Copy layout ref for AI" },
+    typography: { key: "typography", label: "Typography", cta: "Copy type ref for AI" },
     palette: { key: "palette_mood", label: "Palette", cta: "Copy palette ref for AI" },
     material: { key: "material", label: "Material", cta: "Copy material ref for AI" }
   };
+
+  // Controlled 26-tag taxonomy groups so the tag filter stays clean and meaningful
+  const TAG_GROUPS = [
+    { label: "Layout & UI", tags: ["hero", "bento-grid", "cards", "navigation", "footer", "dashboard", "data-viz", "branding"] },
+    { label: "Motion & Interaction", tags: ["micro-interaction", "scroll-motion", "spring-physics", "transition", "kinetic-type", "3d"] },
+    { label: "Visual Craft & Shaders", tags: ["glass-refraction", "dither-ascii", "shader-webgl", "particles", "gradient-color", "illustration", "typography"] },
+    { label: "Domain & Resources", tags: ["open-source", "ui-kit", "ai-ux", "fintech", "editorial"] }
+  ];
 
   function buildAiRefSnippet(item, dim = "all") {
     const absThumb = item.thumb ? `${VAULT_ROOT_PATH}/${item.thumb}` : "(no local thumbnail)";
@@ -216,6 +227,7 @@
       a.curator_highlight ? `Curator Highlight: ${a.curator_highlight}` : "",
       `Palette HEX: ${(item.palette || []).join(", ")}`,
       a.layout ? `Layout: ${a.layout}` : "",
+      a.typography ? `Typography: ${a.typography}` : "",
       a.palette_mood ? `Palette & Mood: ${a.palette_mood}` : "",
       a.material ? `Material: ${a.material}` : "",
       a.motion ? `Motion: ${a.motion}` : "",
@@ -240,12 +252,15 @@
     }
 
     detailAnatomyBlock.hidden = false;
+    if (anatomyTypeTab) anatomyTypeTab.hidden = !a.typography;
+    if (activeDetailDim === "typography" && !a.typography) activeDetailDim = "all";
     detailAnatomyList.innerHTML = "";
 
     const rows =
       activeDetailDim === "all"
         ? [
             ["Layout", a.layout, false],
+            ["Typography", a.typography, false],
             ["Palette", a.palette_mood, false],
             ["Material", a.material, false],
             ["Motion", a.motion, false],
@@ -280,15 +295,48 @@
       (item.tags || []).forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
     });
     const prev = tagSelect.value;
-    tagSelect.innerHTML = `<option value="all">All tags (${counts.size})</option>`;
-    [...counts.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .forEach(([tag, n]) => {
+    const groupedSet = new Set();
+    let visibleTagTotal = 0;
+    const frag = document.createDocumentFragment();
+
+    TAG_GROUPS.forEach((grp) => {
+      const present = grp.tags
+        .filter((t) => counts.has(t))
+        .sort((a, b) => counts.get(b) - counts.get(a) || a.localeCompare(b));
+      if (!present.length) return;
+      const og = document.createElement("optgroup");
+      og.label = grp.label;
+      present.forEach((tag) => {
+        groupedSet.add(tag);
+        visibleTagTotal++;
+        const opt = document.createElement("option");
+        opt.value = tag;
+        opt.textContent = `#${tag} (${counts.get(tag)})`;
+        og.appendChild(opt);
+      });
+      frag.appendChild(og);
+    });
+
+    // Only show custom non-canonical tags if reused (count >= 2) or in tiny vaults (< 20 items)
+    const minCustomCount = items.length >= 20 ? 2 : 1;
+    const customTags = [...counts.entries()]
+      .filter(([t, n]) => !groupedSet.has(t) && n >= minCustomCount)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    if (customTags.length) {
+      const og = document.createElement("optgroup");
+      og.label = "Custom";
+      customTags.forEach(([tag, n]) => {
+        visibleTagTotal++;
         const opt = document.createElement("option");
         opt.value = tag;
         opt.textContent = `#${tag} (${n})`;
-        tagSelect.appendChild(opt);
+        og.appendChild(opt);
       });
+      frag.appendChild(og);
+    }
+
+    tagSelect.innerHTML = `<option value="all">All tags (${visibleTagTotal})</option>`;
+    tagSelect.appendChild(frag);
     if ([...tagSelect.options].some((o) => o.value === prev)) {
       tagSelect.value = prev;
     }
